@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>跨境電商物流 · 主持畫面</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.app{max-width:1600px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:clamp(12px,2vw,28px) clamp(12px,3vw,40px);gap:clamp(10px,1.6vw,20px)}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top .t{font-weight:900;font-size:20px;flex:1}
+.top .meta{color:var(--mute);font-size:16px}
+.pinbadge{background:#ffffff14;border-radius:10px;padding:4px 12px;font-weight:900}
+.screen{flex:1;display:flex;flex-direction:column;gap:clamp(10px,1.6vw,20px)}
+.bot{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.bot .sp{flex:1}
+.big{font-size:22px;padding:12px 30px}
+/* lobby */
+.lobby{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,44px);align-items:start;flex:1}
+.qrbox{background:#fff;border-radius:18px;padding:16px;width:clamp(260px,30vw,440px);aspect-ratio:1;display:grid;place-items:center}
+.qrbox svg{width:100%;height:100%}
+.joinurl{font-size:clamp(16px,1.4vw,22px);color:#d8e3ea;word-break:break-all;margin-top:10px;max-width:clamp(260px,30vw,440px)}
+.pin{font-size:clamp(56px,8vw,120px);font-weight:900;letter-spacing:.08em;line-height:1;color:var(--kraft)}
+.lobby h1{font-size:clamp(30px,3.6vw,56px);line-height:1.15;margin:0 0 6px;font-weight:900}
+.count{font-size:clamp(22px,2.2vw,34px);font-weight:900;margin:18px 0 10px}
+.names{display:flex;flex-wrap:wrap;gap:10px}
+.names button{background:#ffffff1f;font-weight:700;font-size:clamp(17px,1.5vw,24px);animation:pop .3s}
+.names button:hover{background:var(--stamp);text-decoration:line-through}
+/* question */
+.qlabel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.qlabel .no{font-size:16px;font-weight:700;opacity:.7}
+.qlabel h1{margin:4px 0 0;font-size:clamp(28px,3.6vw,58px);line-height:1.18;font-weight:900;text-wrap:balance}
+.timer{width:clamp(90px,10vw,150px);aspect-ratio:1;position:relative}
+.timer svg{width:100%;height:100%;transform:rotate(-90deg)}
+.timer b{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(32px,4vw,60px);font-weight:900}
+.timer.low b{color:var(--stamp)}
+.stampmark{position:absolute;right:clamp(16px,2vw,36px);top:50%;transform:translateY(-50%) rotate(-12deg);border:5px solid var(--stamp);color:var(--stamp);font-weight:900;font-size:clamp(22px,2.6vw,40px);padding:2px 16px;border-radius:10px;letter-spacing:.1em;opacity:0}
+.revealed .stampmark{opacity:.9;animation:st .35s ease-out}
+@keyframes st{from{transform:translateY(-50%) rotate(-12deg) scale(2.2);opacity:0}}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);flex:1;min-height:clamp(220px,34vh,420px)}
+.opt{position:relative;overflow:hidden;display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);border-radius:16px;padding:clamp(14px,2vw,28px);color:#fff;font-weight:900;font-size:clamp(22px,2.6vw,40px);line-height:1.25;box-shadow:0 8px 0 #0005;transition:opacity .3s,transform .3s}
+.opt .shape{width:clamp(40px,4.2vw,64px)}
+.opt .n{margin-inline-start:auto;font-size:clamp(26px,2.8vw,44px);font-variant-numeric:tabular-nums}
+.opt .bar{position:absolute;inset:auto 0 0 0;height:14px;background:#fff9;transform-origin:left;transform:scaleX(0);transition:transform .6s}
+.revealed .opt.no{opacity:.25;transform:scale(.97)}
+.revealed .opt.yes{outline:6px solid #fff;transform:scale(1.02)}
+.answered{font-size:clamp(22px,2.2vw,32px);font-weight:900}
+/* board */
+.h2{font-size:clamp(30px,3.6vw,54px);font-weight:900;margin:0;line-height:1.1}
+.board{display:grid;gap:12px;align-content:start;flex:1}
+.brow{display:grid;grid-template-columns:2.4em minmax(0,14em) minmax(0,1fr) 7em;gap:14px;align-items:center;font-size:clamp(20px,2.2vw,34px);font-weight:900;animation:pop .4s backwards}
+.brow .trk{height:clamp(30px,4vh,48px);background:#ffffff12;border-radius:10px;overflow:hidden}
+.brow .fill{height:100%;background:var(--kraft);border-radius:10px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.brow .pts{text-align:end;font-variant-numeric:tabular-nums}
+.brow .gain{display:block;color:#7fe0a6;font-size:.55em}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,2vw,28px);flex:1;padding-top:20px}
+.pod{width:clamp(140px,20vw,280px);text-align:center;font-weight:900;animation:pop .6s backwards}
+.pod .blk{background:var(--kraft);color:var(--kraftInk);border-radius:14px 14px 0 0;display:grid;place-items:center;font-size:clamp(40px,6vw,90px);box-shadow:inset 0 -12px 0 #0002}
+.pod .nm{font-size:clamp(22px,2.6vw,38px);margin-bottom:4px;word-break:break-all}
+.pod .sc{color:var(--mute);font-size:20px;margin-bottom:8px}
+.start{display:grid;place-items:center;flex:1;text-align:center}
+.start h1{font-size:clamp(36px,5vw,72px);line-height:1.1;margin:0 0 16px;font-weight:900}
+@media(max-width:800px){.lobby{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr)}.brow{grid-template-columns:2em minmax(0,1fr) 5em}.brow .trk{display:none}}
+</style>
+<script src="config.js"></script>
+<script src="questions.js"></script>
+<script src="qrcode.js"></script>
+</head><body>
+<div class="app">
+  <div class="top">
+    <div class="t" id="title">跨境電商物流</div>
+    <div class="meta" id="meta"></div>
+    <span class="pinbadge hide" id="pinb"></span>
+    <button id="snd">音效：開</button>
+    <button id="fs">全螢幕</button>
+  </div>
+
+  <section class="screen" id="s-start">
+    <div class="start"><div>
+      <h1 id="stitle"></h1>
+      <p class="hint" id="sinfo"></p>
+      <div id="serr" class="err hide" style="margin:16px 0"></div>
+      <div class="bot" style="justify-content:center;margin-top:18px">
+        <button class="pri big" id="newroom">建立新的遊戲房間</button>
+        <button class="big hide" id="resume">回到剛剛的房間</button>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="screen hide" id="s-lobby">
+    <div class="lobby">
+      <div>
+        <div class="qrbox" id="qr"></div>
+        <div class="joinurl" id="jurl"></div>
+      </div>
+      <div>
+        <h1>拿出手機，掃描 QR Code 加入！</h1>
+        <div class="hint" style="font-size:20px">或在手機打開上面的網址，輸入遊戲代碼：</div>
+        <div class="pin" id="pin"></div>
+        <div class="count" id="pcount">等待玩家加入…</div>
+        <div class="names" id="names"></div>
+        <div class="hint" style="margin-top:8px">點名字可以把該玩家移出（例如暱稱不雅）</div>
+      </div>
+    </div>
+    <div class="bot"><span class="sp"></span><button class="pri big" id="begin">開始遊戲 →</button></div>
+  </section>
+
+  <section class="screen hide" id="s-q">
+    <div class="label qlabel" id="lbl">
+      <div><div class="no" id="qno"></div><h1 id="qtext"></h1></div>
+      <div class="timer" id="timer"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#2b1e1014" stroke="#2b1e1022" stroke-width="10"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="#2b1e10" stroke-width="10" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><b id="tnum"></b></div>
+      <div class="stampmark">通關</div>
+    </div>
+    <div class="opts" id="opts"></div>
+    <div class="bot">
+      <span class="answered" id="answered"></span>
+      <span class="sp"></span>
+      <button id="endq">提早結束作答</button>
+      <button class="pri big" id="nextq">公布答案 →</button>
+    </div>
+  </section>
+
+  <section class="screen hide" id="s-board">
+    <h2 class="h2" id="btitle">排行榜</h2>
+    <div class="board" id="board"></div>
+    <div class="bot"><span class="sp"></span><button class="pri big" id="nextb">下一題 →</button></div>
+  </section>
+
+  <section class="screen hide" id="s-final">
+    <h2 class="h2">跨境電商物流 · 頒獎台</h2>
+    <div class="podium" id="podium"></div>
+    <div class="board" id="rest" style="flex:none"></div>
+    <div class="bot"><span class="hint">全部玩家的手機上也會顯示自己的名次。</span><span class="sp"></span><button id="again">再玩一次（新房間）</button></div>
+  </section>
+</div>
+
+<script type="module">
+import { $, esc, SH, connect, beep, fanfare, sound, points, confetti, ref, set, update, onValue, get, remove, serverTimestamp, off } from './common.js';
+
+const D = window.QUIZ_DATA, POLL = D.poll, N = Math.min(D.pick || D.qs.length, D.qs.length);
+let QS = D.qs;
+// 每開一個新房間：題目順序隨機、每題四個選項順序也隨機（正確答案跟著移動）
+const shuf = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const shuffled = () => shuf(D.qs).slice(0, N).map(q => { const idx = q.fixed ? [0, 1, 2, 3] : shuf([0, 1, 2, 3]); return { q: q.q, t: q.t, a: idx.map(i => q.a[i]), c: idx.indexOf(q.c) }; });
+$('title').textContent = D.title; $('stitle').textContent = D.title;
+$('sinfo').textContent = `共 ${N} 題搶答${POLL ? '＋1 題加碼投票' : ''}。答對得 500～1000 分，越快答對分數越高。`;
+
+let db, now;
+try { ({ db, now } = connect()); } catch (e) { $('serr').textContent = e.message; $('serr').classList.remove('hide'); $('newroom').disabled = true; }
+
+let pin = null, st = {}, players = {}, answers = {}, unsub = [], tick = null, revealing = false;
+const R = p => ref(db, `rooms/${pin}${p ? '/' + p : ''}`);
+const qkey = qi => qi >= N ? 'poll' : 'q' + qi;
+
+const saved = localStorage.getItem('quiz-host-pin');
+if (saved && db) get(ref(db, `rooms/${saved}/state`)).then(s => { if (s.exists() && s.val().phase !== 'final') { $('resume').classList.remove('hide'); $('resume').textContent = `回到剛剛的房間（${saved}）`; } }).catch(showErr);
+
+function showErr(e) { $('serr').textContent = '連不上資料庫：' + (e && e.message || e) + '。請確認 config.js 的網址，以及 Firebase 規則有開放讀寫。'; $('serr').classList.remove('hide'); show('start'); }
+
+$('newroom').onclick = async () => {
+  try {
+    let p; for (let i = 0; i < 10; i++) { p = String(100000 + Math.floor(Math.random() * 900000)); if (!(await get(ref(db, `rooms/${p}/state`))).exists()) break; }
+    await set(ref(db, `rooms/${p}`), { created: serverTimestamp(), qs: shuffled(), state: { phase: 'lobby', n: N, title: D.title } });
+    open(p);
+  } catch (e) { showErr(e); }
+};
+$('resume').onclick = () => open(saved);
+
+async function open(p) {
+  pin = p;
+  QS = (await get(ref(db, `rooms/${p}/qs`))).val() || D.qs; localStorage.setItem('quiz-host-pin', p);
+  unsub.forEach(u => u()); unsub = [];
+  $('pinb').textContent = '代碼 ' + p; $('pinb').classList.remove('hide');
+  const url = new URL('play.html?pin=' + p, location.href).href;
+  const qr = qrcode(0, 'M'); qr.addData(url); qr.make();
+  $('qr').innerHTML = qr.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
+  $('jurl').textContent = url; $('pin').textContent = p;
+  unsub.push(onValue(R('players'), s => { players = s.val() || {}; onPlayers(); }));
+  unsub.push(onValue(R('state'), s => { st = s.val() || { phase: 'lobby' }; render(); }));
+}
+
+const plist = () => Object.entries(players).map(([id, p]) => ({ id, ...p, score: p.score || 0 })).sort((a, b) => b.score - a.score || (a.name || '').localeCompare(b.name || ''));
+
+function onPlayers() {
+  const L = plist();
+  $('pcount').textContent = L.length ? `已加入 ${L.length} 人` : '等待玩家加入…';
+  const sorted = [...L].sort((a, b) => (a.joined || 0) - (b.joined || 0));
+  $('names').innerHTML = sorted.map(p => `<button data-id="${esc(p.id)}" title="移出">${esc(p.name)}</button>`).join('');
+  if (st.phase === 'q' || st.phase === 'poll') drawAnswered();
+}
+$('names').onclick = e => { const b = e.target.closest('[data-id]'); if (b) remove(R('players/' + b.dataset.id)); };
+
+function show(id) { ['start', 'lobby', 'q', 'board', 'final'].forEach(x => $('s-' + x).classList.toggle('hide', x !== id)); }
+
+let ansUnsub = null, ansKey = null;
+function watchAnswers(k) {
+  if (ansKey === k) return; if (ansUnsub) ansUnsub(); ansKey = k; answers = {};
+  ansUnsub = onValue(R('answers/' + k), s => { answers = s.val() || {}; drawAnswered(); });
+}
+
+function render() {
+  clearInterval(tick); tick = null;
+  const ph = st.phase, qi = st.qi ?? -1;
+  $('meta').textContent = ph === 'lobby' ? '等待加入' : ph === 'final' ? '結束' : qi >= N ? '加碼站' : qi >= 0 ? `第 ${qi + 1} / ${N} 題` : '';
+  if (ph === 'lobby') { show('lobby'); return; }
+  if (ph === 'final') { show('final'); renderFinal(); return; }
+  if (ph === 'board') { show('board'); renderBoard(); return; }
+  // q / reveal / poll / pollres
+  show('q'); const poll = qi >= N, q = poll ? POLL : QS[qi];
+  watchAnswers(qkey(qi));
+  const rev = ph === 'reveal' || ph === 'pollres';
+  $('s-q').classList.toggle('revealed', ph === 'reveal');
+  $('qno').textContent = poll ? '加碼站 · 投票（不計分）' : `第 ${qi + 1} 題 / 共 ${N} 題 · 答對 500～1000 分，越快越高`;
+  $('qtext').textContent = q.q;
+  const dist = st.dist || [0, 0, 0, 0], tot = dist.reduce((a, b) => a + b, 0) || 1;
+  $('opts').innerHTML = q.a.map((a, i) => `<div class="opt o${i} ${ph === 'reveal' ? (i === q.c ? 'yes' : 'no') : ''}">${SH[i]}<span>${esc(a)}</span>${rev ? `<span class="n">${dist[i]}</span><span class="bar" data-w="${dist[i] / tot}"></span>` : ''}</div>`).join('');
+  if (rev) requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('.opt .bar').forEach(b => b.style.transform = `scaleX(${b.dataset.w})`)));
+  $('timer').style.visibility = rev ? 'hidden' : ''; $('endq').classList.toggle('hide', rev);
+  if (ph === 'reveal') { $('nextq').textContent = '看排行榜 →'; beep(1047, .3); }
+  else if (ph === 'pollres') $('nextq').textContent = '看頒獎台 →';
+  else { $('nextq').textContent = poll ? '看投票結果 →' : '公布答案 →'; startTick(); beep(660, .15); }
+  drawAnswered();
+}
+
+function drawAnswered() {
+  const n = Object.keys(answers).length, total = Object.keys(players).length;
+  if (st.phase === 'q' || st.phase === 'poll') $('answered').textContent = `已作答 ${n} / ${total} 人`;
+  else if (st.phase === 'reveal') { const c = Object.values(answers).filter(a => a.a === QS[st.qi].c).length; $('answered').textContent = `${c} 人答對`; }
+  else if (st.phase === 'pollres') $('answered').textContent = `共 ${n} 人投票`;
+  if ((st.phase === 'q' || st.phase === 'poll') && total > 0 && n >= total) setTimeout(() => { if ((st.phase === 'q' || st.phase === 'poll') && Object.keys(answers).length >= Object.keys(players).length) finishQ(); }, 800);
+}
+
+let lastBeep = 0;
+function startTick() {
+  const draw = () => {
+    if (!st.startAt) return;
+    const left = Math.max(0, (st.startAt + st.dur * 1000 - now()) / 1000);
+    $('tnum').textContent = Math.ceil(left); $('arc').style.strokeDashoffset = 276.5 * (1 - left / st.dur); $('timer').classList.toggle('low', left <= 5);
+    const w = Math.ceil(left); if (w <= 5 && w > 0 && w !== lastBeep) { lastBeep = w; beep(880, .08); }
+    if (left <= 0) { clearInterval(tick); tick = null; beep(220, .6, .25); setTimeout(finishQ, 1200); }
+  };
+  draw(); tick = setInterval(draw, 100);
+}
+
+async function finishQ() {
+  if (revealing || !(st.phase === 'q' || st.phase === 'poll')) return; revealing = true;
+  try {
+    const qi = st.qi, k = qkey(qi), poll = qi >= N;
+    const A = (await get(R('answers/' + k))).val() || {};
+    const deadline = st.startAt + st.dur * 1000 + 2000;
+    const dist = [0, 0, 0, 0]; Object.values(A).forEach(a => { if (a.a >= 0 && a.a < 4) dist[a.a]++; });
+    const u = { 'state/phase': poll ? 'pollres' : 'reveal', 'state/dist': dist };
+    if (!poll) {
+      const q = QS[qi]; u['state/c'] = q.c;
+      const res = {};
+      for (const id of Object.keys(players)) {
+        const a = A[id]; const ok = !!a && a.a === q.c && a.at <= deadline;
+        res[id] = ok ? points(a.at - st.startAt, st.dur) : 0;
+        u[`players/${id}/last`] = { qi, ok, gain: res[id], answered: !!a };
+      }
+      u['results/' + k] = res;
+      const all = (await get(R('results'))).val() || {}; all[k] = res;
+      for (const id of Object.keys(players)) u[`players/${id}/score`] = Object.values(all).reduce((s, r) => s + (r[id] || 0), 0);
+    }
+    await update(R(), u);
+  } finally { revealing = false; }
+}
+
+function renderBoard() {
+  const L = plist(), max = Math.max(1, ...L.map(p => p.score)), qi = st.qi;
+  $('btitle').textContent = qi === N - 1 ? `${N} 題結束！先看排行，最後還有加碼站` : `第 ${qi + 1} 題後 · 排行榜`;
+  $('board').innerHTML = L.slice(0, 5).map((p, i) => `<div class="brow" style="animation-delay:${i * .08}s"><span>${i + 1}</span><span>${esc(p.name)}</span><div class="trk"><div class="fill" data-w="${p.score / max * 100}"></div></div><span class="pts">${p.score.toLocaleString()}${p.last && p.last.qi === qi && p.last.gain ? `<span class="gain">+${p.last.gain}</span>` : ''}</span></div>`).join('') || '<p class="hint">還沒有玩家</p>';
+  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('#board .fill').forEach(f => f.style.width = f.dataset.w + '%')));
+  $('nextb').textContent = qi === N - 1 ? (POLL ? '前往加碼站 →' : '看頒獎台 →') : '下一題 →';
+}
+
+function renderFinal() {
+  const L = plist(); const pos = [1, 0, 2].filter(i => L[i]);
+  const h = { 0: 'clamp(180px,34vh,340px)', 1: 'clamp(130px,24vh,250px)', 2: 'clamp(100px,18vh,190px)' };
+  $('podium').innerHTML = pos.map(i => `<div class="pod" style="animation-delay:${(2 - i) * .5}s"><div class="nm">${esc(L[i].name)}</div><div class="sc">${L[i].score.toLocaleString()} 分</div><div class="blk" style="height:${h[i]}">${i + 1}</div></div>`).join('');
+  $('rest').innerHTML = L.slice(3, 10).map((p, i) => `<div class="brow" style="font-size:22px;grid-template-columns:2.4em minmax(0,1fr) 7em"><span>${i + 4}</span><span>${esc(p.name)}</span><span class="pts">${p.score.toLocaleString()}</span></div>`).join('');
+  if (!renderFinal.done) { renderFinal.done = true; setTimeout(() => { fanfare(); confetti(); }, 1300); }
+}
+
+const startQ = qi => { const poll = qi >= N, q = poll ? POLL : QS[qi];
+  return set(R('state'), { phase: poll ? 'poll' : 'q', qi, n: N, title: D.title, q: { q: q.q, a: q.a }, dur: q.t, startAt: serverTimestamp() }); };
+
+function next() {
+  const ph = st.phase, qi = st.qi ?? -1;
+  if (ph === 'lobby') return startQ(0);
+  if (ph === 'q' || ph === 'poll') return finishQ();
+  if (ph === 'reveal') return update(R('state'), { phase: 'board' });
+  if (ph === 'board') return qi < N - 1 ? startQ(qi + 1) : POLL ? startQ(N) : update(R('state'), { phase: 'final' });
+  if (ph === 'pollres') return update(R('state'), { phase: 'final' });
+}
+$('begin').onclick = next; $('nextq').onclick = next; $('nextb').onclick = next; $('endq').onclick = finishQ;
+$('again').onclick = () => { localStorage.removeItem('quiz-host-pin'); location.reload(); };
+$('snd').onclick = () => { sound.on = !sound.on; $('snd').textContent = '音效：' + (sound.on ? '開' : '關'); };
+const fs = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} };
+$('fs').onclick = fs;
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || !pin) return;
+  if (e.target.tagName === 'BUTTON' && e.key === 'Enter') return;
+  if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); if (st.phase !== 'final') next(); }
+  else if (e.key === 'f' || e.key === 'F') fs();
+});
+</script>
+</body></html>
